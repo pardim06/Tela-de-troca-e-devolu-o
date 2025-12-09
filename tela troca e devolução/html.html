@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troca e Devolução | Fraga Bike Shop</title>
+    <link rel="icon" href="image.png" type="image/png">
+    <!-- Importação de Fonte Moderna do Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta: Laranja (#FF7B00), Branco (#FFFFFF), Preto (#333333) */
+        :root {
+            --bg-color: #F8F9FA;     /* Fundo Principal Cinza/Branco muito claro */
+            --card-bg: #FFFFFF;      /* Fundo do Card (Branco Puro) */
+            --text-color: #333333;   /* Cor do texto principal */
+            --accent-color: #E66F00; /* Laranja ligeiramente mais escuro e sério */
+            --border-color: #EFEFEF; 
+            --hover-color: #D16400;  /* Laranja mais escuro no hover */
+            --input-bg: #FFFFFF;     
+            --placeholder-color: #AAAAAA; 
+            --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.1); /* Sombra mais profunda */
+            --shadow-input-focus: 0 0 0 4px rgba(230, 111, 0, 0.2); /* Foco laranja suave */
+            --shadow-selection-checked: 0 6px 12px rgba(230, 111, 0, 0.4); 
+            --shadow-button-hover: 0 8px 20px rgba(230, 111, 0, 0.5); /* Sombra refinada do botão */
+        }
+
+        /* Estilos Globais e Reset */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            padding: 50px 15px; /* Mais espaço no topo */
+            box-sizing: border-box;
+            transition: background-color 0.3s;
+        }
+
+        /* Header (Marca) */
+        .header {
+            margin-bottom: 50px; /* Mais separação do formulário */
+            text-align: center;
+        }
+
+        /* Estilo da Logo */
+        .header img {
+            max-width: 200px; /* Tamanho máximo da logo */
+            height: auto;
+            margin-bottom: 15px;
+            /* Garante que a imagem se misture ao fundo claro */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05); 
+            border-radius: 5px;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            color: #777;
+            font-weight: 600;
+            letter-spacing: 1px; /* Mais espaçamento para seriedade */
+            text-transform: uppercase;
+        }
+
+        /* Container Principal do Formulário */
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background-color: var(--card-bg);
+            padding: 45px; /* Mais preenchimento interno */
+            border-radius: 20px;
+            box-shadow: var(--shadow-card); 
+            border: 1px solid var(--border-color);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--accent-color);
+            margin-bottom: 40px;
+            font-size: 2.6rem; 
+            font-weight: 900; 
+        }
+
+        /* Seleção de Tipo (Troca/Devolução) */
+        .selection-group {
+            display: flex;
+            gap: 20px; /* Mais espaço entre os cards */
+            margin-bottom: 35px;
+        }
+
+        .selection-card {
+            flex: 1;
+            padding: 20px; /* Mais padding */
+            border: 2px solid #DDDDDD; 
+            border-radius: 15px; 
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            user-select: none;
+            background-color: var(--input-bg);
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .selection-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .selection-group input[type="radio"] {
+            display: none;
+        }
+
+        .selection-group input[type="radio"]:checked + .selection-card {
+            background-color: var(--accent-color);
+            color: var(--card-bg); 
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-selection-checked);
+            transform: scale(1.02); /* Pop sutil */
+        }
+
+        .selection-card label {
+            cursor: pointer;
+            display: block;
+        }
+
+        /* Estilo dos Campos do Formulário */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px; /* Mais espaço da label para o input */
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 18px; /* Mais padding interno */
+            border: 1px solid #E0E0E0;
+            border-radius: 12px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            box-sizing: border-box; 
+            transition: all 0.2s ease;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--placeholder-color);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-input-focus); 
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px; /* Mais alto */
+        }
+
+        /* Estilo do Botão de Envio (Laranja - CTA) */
+        button {
+            width: 100%;
+            padding: 20px; /* Mais padding no botão */
+            background-color: var(--accent-color);
+            color: var(--card-bg);
+            font-size: 1.4rem; 
+            font-weight: 900;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            margin-top: 30px;
+            box-shadow: 0 15px 30px rgba(230, 111, 0, 0.45);
+        }
+
+        button:hover {
+            background-color: var(--hover-color);
+            transform: translateY(-5px); /* Efeito 3D mais pronunciado */
+            box-shadow: var(--shadow-button-hover);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 10px rgba(230, 111, 0, 0.3);
+        }
+
+        /* Estilo de Mensagem de Alerta (Feedback visual) */
+        .message-box {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: center;
+            display: none; 
+            font-weight: 700;
+        }
+        
+        /* Estilo para rodapé (footer) opcional */
+        .footer {
+            margin-top: 50px;
+            font-size: 1rem;
+            color: #888;
+            text-align: center;
+        }
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: var(--hover-color);
+            text-decoration: underline;
+        }
+
+        .developer-credit {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #AAAAAA; 
+            font-weight: 400;
+            opacity: 0.3; /* Muito discreto */
+        }
+
+        /* Responsividade */
+        @media (max-width: 580px) {
+            body {
+                padding: 0;
+            }
+            .header {
+                margin-bottom: 30px;
+                padding-top: 30px;
+            }
+            .container {
+                padding: 30px 20px;
+                max-width: 100%;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none; 
+            }
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 30px;
+            }
+            .selection-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            button {
+                font-size: 1.2rem;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <!-- Substituído o texto da marca pela tag <img> para a logo -->
+        <img src="image.png" 
+             alt="Logo Fraga Bike Shop" 
+             onerror="this.onerror=null;this.src='https://placehold.co/200x50/AAAAAA/FFFFFF?text=Fraga Bike Shop';"
+        >
+        <div class="subtitle">Central de Atendimento ao Cliente</div>
+    </div>
+
+    <div class="container">
+        <h1>Solicitação de Troca ou Devolução</h1>
+
+        <form id="return-form">
+
+            <!-- Seleção de Tipo -->
+            <div class="form-group">
+                <label>Tipo de Solicitação:</label>
+                <div class="selection-group">
+                    <input type="radio" id="troca" name="tipo" value="Troca" required>
+                    <div class="selection-card">
+                        <label for="troca">Troca</label>
+                    </div>
+
+                    <input type="radio" id="devolucao" name="tipo" value="Devolução">
+                    <div class="selection-card">
+                        <label for="devolucao">Devolução</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campos do Cliente -->
+            <div class="form-group">
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" required placeholder="Digite seu nome completo (conforme o pedido)">
+            </div>
+
+            <div class="form-group">
+                <label for="cpf">CPF:</label>
+                <input type="text" id="cpf" required placeholder="000.000.000-00 (O mesmo utilizado no pedido)">
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" required placeholder="Ex: seu.email@exemplo.com">
+            </div>
+
+            <div class="form-group">
+                <label for="pedido">Número do Pedido:</label>
+                <input type="text" id="pedido" required placeholder="#123456">
+            </div>
+
+            <div class="form-group">
+                <label for="produto">Produto e Motivo da Troca/Devolução:</label>
+                <textarea id="produto" required placeholder="Detalhe o produto (cor, tamanho, modelo) e o motivo da solicitação (Ex:Sapatilha shimano  42 preto. Motivo: Tamanho não serviu preciso trocar por..)."></textarea>
+            </div>
+
+            <button type="submit" id="submit-button">Enviar Solicitação via WhatsApp</button>
+
+            <div id="message-box" class="message-box"></div>
+        </form>
+    </div>
+
+    <div class="footer">
+        Dúvidas? <a href="#" onclick="showMessage('Você deve configurar o link para sua Política de Troca e Devolução.', false); return false;">Consulte nossa Política</a>.
+        <p class="developer-credit">Desenvolvido por Moisés</p>
+    </div>
+
+    <script>
+        // O BLOCO JAVASCRIPT É OBRIGATÓRIO PARA A FUNCIONALIDADE DINÂMICA DO WHATSAPP
+        const form = document.getElementById('return-form');
+        const messageBox = document.getElementById('message-box');
+
+        // Função para mostrar mensagens personalizadas na tela
+        function showMessage(text, isError = true) {
+            messageBox.textContent = text;
+            messageBox.style.display = 'block';
+            
+            if (isError) {
+                messageBox.style.backgroundColor = '#FFDDDD'; 
+                messageBox.style.borderColor = '#CC0000';    
+                messageBox.style.color = '#CC0000';          
+                messageBox.style.border = '1px solid #CC0000';
+            } else {
+                messageBox.style.backgroundColor = '#E6FFDD'; 
+                messageBox.style.borderColor = '#4CAF50';    
+                messageBox.style.color = '#4CAF50';          
+                messageBox.style.border = '1px solid #4CAF50';
+            }
+        }
+
+        // Adiciona máscara de CPF para melhor UX
+        document.getElementById('cpf').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, ''); 
+            if (value.length > 11) value = value.substring(0, 11);
+
+            if (value.length > 9) {
+                value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+            } else if (value.length > 6) {
+                value = value.replace(/(\d{3})(\d{3})(\d{3})/, '$1.$2.$3');
+            } else if (value.length > 3) {
+                value = value.replace(/(\d{3})(\d{3})/, '$1.$2');
+            }
+            e.target.value = value;
+        });
+
+        // Função principal de envio
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            messageBox.style.display = 'none'; 
+            
+            // 1. Coleta e validação dos dados
+            const solicitacaoInput = document.querySelector('input[name="tipo"]:checked');
+            
+            if (!solicitacaoInput) {
+                showMessage('Erro: Por favor, selecione se deseja Trocar ou Devolver.', true);
+                return;
+            }
+
+            const solicitacao = solicitacaoInput.value;
+            const nome = document.getElementById('nome').value.trim();
+            const cpf = document.getElementById('cpf').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const pedido = document.getElementById('pedido').value.trim();
+            const produto = document.getElementById('produto').value.trim();
+
+            // Valida CPF: 14 caracteres (000.000.000-00)
+            if (!nome || cpf.length < 14 || !email || !pedido || !produto) { 
+                 showMessage('Erro: Por favor, preencha todos os campos corretamente (certifique-se de que o CPF esteja completo).', true);
+                 return;
+            }
+
+            // 2. Monta a mensagem no formato solicitado com quebras de linha (%0A)
+            const mensagemBruta = `
+SOLICITAÇÃO DE ${solicitacao.toUpperCase()}
+Nome: ${nome}
+CPF: ${cpf}
+E-mail: ${email}
+Número do pedido: ${pedido}
+----------------------------------------
+Produto: ${produto}
+            `.trim(); 
+
+            // 3. Codifica a mensagem para URL
+            const mensagemEncoded = encodeURIComponent(mensagemBruta);
+
+            // 4. Monta o link do WhatsApp
+            const numeroWhatsApp = '553192054465'; 
+            const urlWhatsApp = `https://api.whatsapp.com/send?phone=${numeroWhatsApp}&text=${mensagemEncoded}`;
+
+            // 5. Abre o WhatsApp
+            window.open(urlWhatsApp, '_blank');
+            
+            // 6. Feedback visual ao cliente
+            showMessage('Encaminhando para o WhatsApp. Confirme o envio na nova janela.', false);
+
+            // Limpa o formulário após 1 segundo para visual clean
+            setTimeout(() => form.reset(), 1000);
+        });
+    </script>
+</body>
+</html>
